@@ -148,7 +148,9 @@ testing_fromlog <- function(logFile, testNbElites, testIterationElites,
     instances_changed <- TRUE
   }
 
-  cat("\n\n# Testing of elite configurations:", scenario$testNbElites,
+  verbose <- !scenario$quiet
+  if (verbose)
+    cat("\n\n# Testing of elite configurations:", scenario$testNbElites,
       "\n# Testing iteration configurations:", scenario$testIterationElites,"\n")
   if (scenario$testNbElites <= 0)
     return (FALSE)
